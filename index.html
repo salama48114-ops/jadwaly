@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#173f60" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="جدولي" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>جدولي - متابع العادات</title>
+  <style>
+    :root{
+      --ink:#17324d; --muted:#718096; --bg:#f6f8fb; --card:#fff;
+      --navy:#173f60; --teal:#0f766e; --mint:#dff4eb; --gold:#f5b942;
+      --peach:#fff0dd; --lav:#eee8ff; --line:#e7edf3; --danger:#b84c5a;
+      --shadow:0 14px 40px rgba(23,50,77,.08); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic",Tahoma,Arial,sans-serif;line-height:1.6}
+    button,input{font:inherit}
+    button{cursor:pointer;border:0}
+    .app{max-width:1240px;margin:auto;padding:24px 18px 50px}
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:22px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-mark{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#1f6b89,#0e766b);color:#fff;display:grid;place-items:center;font-size:25px;box-shadow:0 8px 18px rgba(15,118,110,.22)}
+    .brand h1{font-size:22px;margin:0;font-weight:900}.brand p{margin:0;color:var(--muted);font-size:13px}
+    .date-chip{background:#fff;border:1px solid var(--line);border-radius:15px;padding:9px 14px;color:var(--muted);font-size:13px}
+    .hero{background:linear-gradient(120deg,#173f60 0%,#1d5a72 55%,#15796e 100%);color:#fff;border-radius:28px;padding:30px 34px;display:flex;align-items:center;justify-content:space-between;gap:24px;overflow:hidden;position:relative;box-shadow:var(--shadow)}
+    .hero:after{content:"";width:280px;height:280px;border:1px solid rgba(255,255,255,.16);border-radius:50%;position:absolute;left:-90px;top:-120px;box-shadow:0 0 0 28px rgba(255,255,255,.04),0 0 0 56px rgba(255,255,255,.03)}
+    .hero-copy{position:relative;z-index:1}.eyebrow{font-size:13px;color:#c9ebdf;font-weight:700;margin-bottom:4px}.hero h2{margin:0 0 8px;font-size:30px;line-height:1.35}.hero p{margin:0;color:#dceef0;font-size:15px}.hero-actions{display:flex;gap:10px;align-items:center;position:relative;z-index:1}
+    .btn{border-radius:13px;padding:11px 16px;font-weight:800;transition:.2s transform,.2s box-shadow}.btn:hover{transform:translateY(-2px)}.btn-light{background:#fff;color:var(--navy)}.btn-ghost{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25)}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:18px 0}.stat{background:var(--card);border:1px solid var(--line);border-radius:19px;padding:17px 18px;box-shadow:0 8px 24px rgba(23,50,77,.04)}.stat-label{color:var(--muted);font-size:13px}.stat-value{font-size:27px;font-weight:900;margin-top:2px}.stat-icon{float:left;font-size:23px}.teal{color:var(--teal)}.gold{color:#b77a09}.purple{color:#7055bd}.red{color:var(--danger)}
+    .layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,.8fr);gap:18px}.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 8px 24px rgba(23,50,77,.04)}.card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:21px 22px 12px}.card-title{font-size:19px;font-weight:900;margin:0}.card-sub{font-size:13px;color:var(--muted);margin:2px 0 0}.small-btn{background:#f2f6fa;color:var(--navy);padding:8px 11px;border-radius:10px;font-size:12px;font-weight:800}.small-btn:hover{background:#e7f2f0}
+    .progress-wrap{padding:0 22px 18px}.progress-line{height:10px;border-radius:20px;background:#eef2f6;overflow:hidden}.progress-fill{height:100%;border-radius:20px;background:linear-gradient(90deg,#23a18e,#75cba6);transition:width .35s ease}.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:7px}
+    .task-list{padding:0 14px 17px}.task{display:flex;align-items:center;gap:13px;padding:14px 9px;border-top:1px solid #f0f3f6;transition:.2s}.task:first-child{border-top:0}.task.done{opacity:.62}.task.done .task-name{text-decoration:line-through}.check{width:25px;height:25px;border-radius:9px;border:2px solid #cbd8e2;background:#fff;display:grid;place-items:center;flex:0 0 auto;color:#fff;transition:.18s}.task.done .check{background:var(--teal);border-color:var(--teal)}.check:after{content:"✓";font-size:15px;opacity:0;transform:scale(.6);transition:.2s}.task.done .check:after{opacity:1;transform:scale(1)}.task-main{flex:1;min-width:0}.task-name{font-weight:800;font-size:14px}.task-note{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.task-time{font-size:12px;color:var(--muted);direction:ltr;white-space:nowrap}.task-emoji{font-size:21px}.cat{font-size:10px;border-radius:20px;padding:2px 7px;background:#edf6f4;color:var(--teal);white-space:nowrap}.cat.work{background:#e9f1fb;color:#2f6090}.cat.family{background:var(--peach);color:#9a6314}.cat.language{background:var(--lav);color:#7055bd}
+    .side-stack{display:flex;flex-direction:column;gap:18px}.quote{padding:23px;background:linear-gradient(135deg,#fff8ea,#fff);border-radius:var(--radius);border:1px solid #f4e5c8}.quote .spark{font-size:28px}.quote p{font-size:17px;font-weight:800;margin:9px 0 6px}.quote small{color:var(--muted)}
+    .mood{padding:20px 22px}.mood-row{display:flex;justify-content:space-between;gap:7px;margin-top:12px}.mood-btn{background:#f7f9fb;border:1px solid var(--line);border-radius:13px;width:52px;height:52px;font-size:25px}.mood-btn.active{border-color:var(--teal);background:#e6f7f1;box-shadow:0 0 0 3px rgba(15,118,110,.1)}
+    .adhkar{padding:0 20px 20px}.dhikr-card{border:1px solid var(--line);border-radius:16px;padding:13px 14px;margin-top:10px;background:#fbfcfd}.dhikr-top{display:flex;align-items:center;justify-content:space-between;gap:8px}.dhikr-text{font-size:16px;font-weight:900;color:var(--teal)}.dhikr-count{font-size:20px;font-weight:900;color:var(--navy);min-width:28px;text-align:center}.dhikr-benefit{font-size:11px;color:var(--muted);margin:4px 0 9px}.dhikr-actions{display:flex;align-items:center;gap:6px}.dhikr-btn{border-radius:9px;padding:4px 10px;background:#e8f6f1;color:var(--teal);font-weight:900}.dhikr-btn.minus{background:#f2f5f7;color:var(--muted)}.dhikr-total{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:12px;margin-top:11px}.dhikr-reset{background:transparent;color:var(--danger);font-size:11px;font-weight:800}
+    .week{padding:0 20px 21px}.week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:9px}.day{text-align:center;font-size:11px;color:var(--muted)}.day-dot{height:48px;border-radius:13px;background:#f1f4f7;margin-top:5px;display:grid;place-items:center;font-size:15px;color:#aab7c3}.day-dot.active{background:#dff4eb;color:var(--teal);font-weight:900}.day-dot.today{box-shadow:inset 0 0 0 2px var(--teal)}
+    .tabs{display:flex;gap:7px;background:#eaf0f4;border-radius:15px;padding:5px;margin:20px 0 18px}.tab{flex:1;padding:10px;border-radius:11px;color:var(--muted);background:transparent;font-weight:800;font-size:13px}.tab.active{background:#fff;color:var(--navy);box-shadow:0 4px 12px rgba(23,50,77,.08)}.panel{display:none}.panel.active{display:block}
+    .achievements{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 20px 20px}.badge{border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;background:#fbfcfd}.badge.locked{opacity:.42;filter:grayscale(1)}.badge-icon{font-size:31px}.badge b{display:block;font-size:13px;margin-top:5px}.badge small{color:var(--muted);font-size:11px}.language-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:0 20px 20px}.lang-card{border:1px solid var(--line);border-radius:16px;padding:14px}.lang-card h4{margin:0 0 7px;font-size:14px}.lang-meta{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:5px}.lang-bar{height:7px;background:#edf1f4;border-radius:10px;overflow:hidden}.lang-bar span{display:block;height:100%;background:#8b73d2;border-radius:10px}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,130px);background:#173f60;color:#fff;border-radius:14px;padding:12px 18px;box-shadow:0 12px 30px rgba(23,50,77,.25);font-weight:800;font-size:13px;transition:.3s;z-index:10}.toast.show{transform:translate(-50%,0)}
+    .reset{color:var(--danger);background:#fff2f3;border:1px solid #f6d7db}.note{font-size:12px;color:var(--muted);padding:0 22px 20px}.empty{padding:22px;color:var(--muted);text-align:center}
+    @media (max-width:850px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.hero{align-items:flex-start;flex-direction:column}.hero-actions{width:100%}.hero-actions .btn{flex:1}.side-stack{display:grid;grid-template-columns:1fr 1fr}.week{grid-column:1/-1}}
+    @media (max-width:560px){.app{padding:14px 11px 35px}.topbar{align-items:flex-start}.date-chip{font-size:11px;padding:7px 9px}.hero{padding:23px 20px}.hero h2{font-size:24px}.stats{gap:9px}.stat{padding:13px}.stat-value{font-size:22px}.stat-label{font-size:11px}.layout{gap:12px}.side-stack{display:flex}.card-head{padding:17px 17px 10px}.progress-wrap{padding:0 17px 15px}.task-list{padding:0 10px 12px}.task{gap:9px;padding:12px 5px}.task-name{font-size:13px}.task-note{max-width:150px}.task-time{font-size:11px}.cat{display:none}.achievements{grid-template-columns:repeat(2,1fr);padding:0 14px 16px}.language-grid{padding:0 14px 16px}.tabs{margin-top:14px}.week{padding:0 14px 16px}}
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">✦</div><div><h1>جدولي</h1><p>رفيقك الهادئ نحو يوم أفضل</p></div></div>
+      <div class="date-chip" id="dateLabel"></div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy"><div class="eyebrow" id="heroEyebrow">صباح الخير</div><h2 id="heroTitle">خطوة صغيرة اليوم، فرق كبير غدًا</h2><p id="heroSubtitle">أكمل عادة واحدة الآن، وستشكر نفسك في المساء.</p></div>
+      <div class="hero-actions"><button class="btn btn-light" id="focusBtn">ابدأ جلسة تركيز 25 د</button><button class="btn btn-ghost" id="resetBtn">إعادة اليوم</button></div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span class="stat-icon teal">◔</span><div class="stat-label">إنجاز اليوم</div><div class="stat-value teal" id="progressStat">0%</div></div>
+      <div class="stat"><span class="stat-icon gold">★</span><div class="stat-label">نقاطي</div><div class="stat-value gold" id="pointsStat">0</div></div>
+      <div class="stat"><span class="stat-icon purple">♧</span><div class="stat-label">سلسلة الالتزام</div><div class="stat-value purple" id="streakStat">0 يوم</div></div>
+      <div class="stat"><span class="stat-icon red">♥</span><div class="stat-label">مزاجي اليوم</div><div class="stat-value red" id="moodStat">—</div></div>
+    </section>
+
+    <nav class="tabs" aria-label="أقسام التطبيق"><button class="tab active" data-tab="today">اليوم</button><button class="tab" data-tab="journey">رحلتي</button><button class="tab" data-tab="motivation">التحفيز</button></nav>
+
+    <main>
+      <section class="panel active" id="todayPanel">
+        <div class="layout">
+          <div class="card">
+            <div class="card-head"><div><h3 class="card-title">مهام اليوم</h3><p class="card-sub" id="taskSummary">لست بحاجة للكمال، فقط ابدأ.</p></div><button class="small-btn" id="addTaskBtn">+ عادة خاصة</button></div>
+            <div class="progress-wrap"><div class="progress-line"><div class="progress-fill" id="progressFill" style="width:0%"></div></div><div class="progress-meta"><span id="progressText">0 من 0 مكتملة</span><span id="progressPercent">0%</span></div></div>
+            <div class="task-list" id="taskList"></div>
+            <div class="note">مواقيت الصلاة تقريبية في العين، راجع تطبيق الأذان يوميًا لتحديثها.</div>
+          </div>
+          <div class="side-stack">
+            <div class="card quote"><div class="spark">✨</div><p id="quoteText">الاستمرارية أهم من السرعة.</p><small id="quoteAuthor">رسالة اليوم</small></div>
+            <div class="card mood"><h3 class="card-title">كيف تشعر اليوم؟</h3><p class="card-sub">اختيارك يساعدك على ملاحظة نمط طاقتك.</p><div class="mood-row"><button class="mood-btn" data-mood="ممتاز" title="ممتاز">🤩</button><button class="mood-btn" data-mood="جيد" title="جيد">🙂</button><button class="mood-btn" data-mood="عادي" title="عادي">😐</button><button class="mood-btn" data-mood="متعب" title="متعب">😴</button><button class="mood-btn" data-mood="صعب" title="صعب">😔</button></div></div>
+            <div class="card"><div class="card-head"><div><h3 class="card-title">الباقيات الصالحات</h3><p class="card-sub">عداد أذكارك اليومي</p></div><span style="font-size:23px">📿</span></div><div class="adhkar" id="adhkarList"></div></div>
+            <div class="card week"><div class="card-head" style="padding:18px 0 5px"><div><h3 class="card-title">أسبوعك</h3><p class="card-sub">كل يوم مكتمل يضيف دائرة خضراء.</p></div></div><div class="week-grid" id="weekGrid"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="journeyPanel">
+        <div class="layout">
+          <div class="card"><div class="card-head"><div><h3 class="card-title">رحلة اللغات</h3><p class="card-sub">التقدم هنا تقديري بناءً على جلساتك.</p></div></div><div class="language-grid" id="languageGrid"></div></div>
+          <div class="card"><div class="card-head"><div><h3 class="card-title">إنجازاتك</h3><p class="card-sub">افتح شارات جديدة بالاستمرار.</p></div></div><div class="achievements" id="achievements"></div></div>
+        </div>
+      </section>
+
+      <section class="panel" id="motivationPanel">
+        <div class="layout"><div class="card"><div class="card-head"><div><h3 class="card-title">لوحة التشجيع</h3><p class="card-sub">لا تقارن بدايتك بمنتصف طريق أحد.</p></div></div><div style="padding:0 22px 24px"><div class="quote" style="margin:0 0 13px;background:linear-gradient(135deg,#e8f7f1,#fff)"><div class="spark">🌱</div><p>كل علامة ✓ هي دليل أنك تفي بوعدك لنفسك.</p><small>استمر بخطوة واحدة فقط.</small></div><div class="quote" style="margin:0;background:linear-gradient(135deg,#eee9ff,#fff)"><div class="spark">🏆</div><p id="levelMessage">أنت في بداية رحلة جميلة.</p><small id="levelDetail">أنجز أول مهمة لتبدأ جمع النقاط.</small></div></div></div><div class="card"><div class="card-head"><div><h3 class="card-title">قواعدك الذهبية</h3><p class="card-sub">اجعل الالتزام أسهل من التسويف.</p></div></div><div class="task-list"><div class="task"><div class="task-emoji">🎯</div><div class="task-main"><div class="task-name">ابدأ بالحد الأدنى</div><div class="task-note">5 دقائق أفضل من صفر.</div></div></div><div class="task"><div class="task-emoji">📵</div><div class="task-main"><div class="task-name">أبعد المشتتات</div><div class="task-note">ضع الهاتف بعيدًا أثناء اللغة.</div></div></div><div class="task"><div class="task-emoji">🔁</div><div class="task-main"><div class="task-name">لا تفوّت يومين متتاليين</div><div class="task-note">العودة السريعة هي الفوز الحقيقي.</div></div></div></div></div></div>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'khatwati-v1';
+    const languageNames = ['الأمهرية','الفارسية','الإسبانية','اليابانية'];
+    const quotes = [
+      ['الاستمرارية أهم من السرعة.', 'رسالة اليوم'],
+      ['لا تنتظر الحماس؛ اصنعه بخطوة صغيرة.', 'تذكير لطيف'],
+      ['أنت لا تبدأ من الصفر، بل من خبرتك السابقة.', 'تذكير لطيف'],
+      ['الإنجاز الهادئ يتراكم حتى يصبح تغييرًا كبيرًا.', 'رسالة اليوم'],
+      ['اليوم ليس مطلوبًا أن يكون مثاليًا، فقط أن يكون أفضل قليلًا.', 'تذكير لطيف']
+    ];
+    const adhkarList = [
+      {id:'subhanallah', text:'سبحان الله', benefit:'تنزيه الله عن كل نقص، واستحضار عظمته في القلب.'},
+      {id:'alhamdulillah', text:'الحمد لله', benefit:'شكر الله على نعمه وتجديد الشعور بالامتنان.'},
+      {id:'la_ilaha', text:'لا إله إلا الله', benefit:'تجديد التوحيد وإخلاص العبادة لله وحده.'},
+      {id:'allahu_akbar', text:'الله أكبر', benefit:'تذكير بأن الله أعظم من كل هم أو انشغال.'}
+    ];
+    const defaultTasks = [
+      {id:'fajr', time:'5:25', name:'صلاة الفجر', note:'ثبّت بداية يومك', emoji:'🕌', cat:'عبادة'},
+      {id:'quran', time:'5:40 - 6:10', name:'قراءة القرآن', note:'حتى صفحة واحدة تكفي كبداية', emoji:'📖', cat:'عبادة'},
+      {id:'walk', time:'6:10 - 6:40', name:'المشي', note:'30 دقيقة لصحتك وطاقتك', emoji:'🚶', cat:'صحة'},
+      {id:'language', time:'7:15 - 8:00', name:'لغة اليوم', note:'تعلم اللغة المحددة لهذا اليوم', emoji:'🗣️', cat:'لغة', language:true},
+      {id:'work1', time:'9:00 - 12:00', name:'العمل عبر الإنترنت', note:'استراحة حركة 5 دقائق كل ساعة', emoji:'💻', cat:'عمل'},
+      {id:'dhuhr', time:'12:10', name:'صلاة الظهر', note:'خذ استراحة هادئة', emoji:'🕌', cat:'عبادة'},
+      {id:'work2', time:'1:00 - 3:00', name:'إكمال العمل', note:'أنهِ أهم مهمة أولًا', emoji:'✅', cat:'عمل'},
+      {id:'asr', time:'3:10', name:'صلاة العصر', note:'استراحة وتجديد النية', emoji:'🕌', cat:'عبادة'},
+      {id:'maghrib', time:'5:33', name:'صلاة المغرب', note:'راجع مواقيت اليوم', emoji:'🕌', cat:'عبادة'},
+      {id:'exercise', time:'5:45 - 6:30', name:'تمارين أو مشي خفيف', note:'تمارين التقوية 3 أيام أسبوعيًا', emoji:'💪', cat:'صحة'},
+      {id:'isha', time:'6:50', name:'صلاة العشاء', note:'اختم يومك بهدوء', emoji:'🕌', cat:'عبادة'},
+      {id:'family', time:'7:00 - 8:00', name:'العائلة والعشاء', note:'وقت حضور بلا هاتف', emoji:'👨‍👩‍👧', cat:'عائلة'},
+      {id:'supplements', time:'مع وجبة', name:'المكملات', note:'أوميغا-3 يوميًا، وفيتامين د مرتان أسبوعيًا حسب التعليمات', emoji:'💊', cat:'صحة'},
+      {id:'sleep', time:'10:00', name:'النوم', note:'هدفك 7 ساعات على الأقل', emoji:'🌙', cat:'صحة'}
+    ];
+
+    function dateKey(date = new Date()) { return date.toISOString().slice(0,10); }
+    function freshState(){ return {days:{}, points:0, customTasks:[], languageSessions:{'الأمهرية':0,'الفارسية':0,'الإسبانية':0,'اليابانية':0}}; }
+    let state = loadState();
+    function loadState(){ try { return Object.assign(freshState(), JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}')); } catch(e){ return freshState(); } }
+    function save(){ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    function todayRecord(){ const key=dateKey(); if(!state.days[key]) state.days[key]={done:[], mood:null, adhkar:{}}; if(!state.days[key].adhkar) state.days[key].adhkar={}; return state.days[key]; }
+    function tasks(){ return defaultTasks.concat(state.customTasks || []); }
+    function isDone(id){ return todayRecord().done.includes(id); }
+    function toggleTask(id){ const rec=todayRecord(); const i=rec.done.indexOf(id); const task=tasks().find(t=>t.id===id); if(i>=0){rec.done.splice(i,1); state.points=Math.max(0,state.points-10); if(task && task.language){ const lang = languageForToday(); if(languageNames.includes(lang)) state.languageSessions[lang]=Math.max(0,(state.languageSessions[lang]||0)-1); } showToast('لا بأس، يمكنك إنجازها لاحقًا.');} else {rec.done.push(id); state.points+=10; if(task && task.language){ const lang = languageForToday(); if(languageNames.includes(lang)) state.languageSessions[lang]=(state.languageSessions[lang]||0)+1; } showToast('أحسنت! خطوة جميلة أُنجزت ✨'); } save(); render(); }
+    function languageForToday(){ const day=new Date().getDay(); return ['الإسبانية','اليابانية','الأمهرية','الفارسية','مراجعة الأمهرية والفارسية','مراجعة الإسبانية واليابانية','استماع ومراجعة خفيفة'][day] || 'الأمهرية'; }
+    function taskDisplayName(task){ return task.language ? 'لغة اليوم: '+languageForToday() : task.name; }
+    function changeDhikr(id, delta){ const rec=todayRecord(); rec.adhkar[id]=Math.max(0,(rec.adhkar[id]||0)+delta); save(); renderAdhkar(); }
+    function resetAdhkar(){ todayRecord().adhkar={}; save(); renderAdhkar(); showToast('تم تصفير عداد الأذكار لهذا اليوم.'); }
+    function setMood(mood){ todayRecord().mood=mood; save(); render(); showToast('تم حفظ مزاجك اليوم.'); }
+    function progress(){ const all=tasks().length, done=todayRecord().done.length; return {all,done,pct:all?Math.round(done/all*100):0}; }
+    function streak(){ let count=0, d=new Date(); for(let i=0;i<365;i++){ const rec=state.days[dateKey(d)]; if(rec && rec.done && rec.done.length>=Math.max(3, Math.ceil(tasks().length*.45))){ count++; d.setDate(d.getDate()-1); } else break; } return count; }
+    function formatDate(){ return new Intl.DateTimeFormat('ar-AE',{weekday:'long',day:'numeric',month:'long'}).format(new Date()); }
+    function render(){
+      const p=progress(), rec=todayRecord();
+      document.getElementById('dateLabel').textContent=formatDate();
+      document.getElementById('progressStat').textContent=p.pct+'%'; document.getElementById('pointsStat').textContent=state.points; document.getElementById('streakStat').textContent=streak()+' يوم'; document.getElementById('moodStat').textContent=rec.mood || '—';
+      document.getElementById('progressFill').style.width=p.pct+'%'; document.getElementById('progressText').textContent=p.done+' من '+p.all+' مكتملة'; document.getElementById('progressPercent').textContent=p.pct+'%';
+      document.getElementById('taskSummary').textContent=p.pct===100?'أكملت يومك كاملًا، فخور بك!':p.done===0?'اختر مهمة واحدة وابدأ بها الآن.':'بقيت '+(p.all-p.done)+' مهام، خذها واحدة واحدة.';
+      document.getElementById('heroEyebrow').textContent = p.pct>=70 ? 'رائع، أنت في الطريق الصحيح' : 'صباح الخير';
+      document.getElementById('heroSubtitle').textContent = p.pct>=70 ? 'إنجازك اليومي يتراكم إلى عادة قوية.' : 'أكمل عادة واحدة الآن، وستشكر نفسك في المساء.';
+      document.getElementById('taskList').innerHTML=tasks().map(t=>`<div class="task ${isDone(t.id)?'done':''}" data-id="${t.id}"><button class="check" aria-label="تحديد ${taskDisplayName(t)}"></button><div class="task-emoji">${t.emoji||'⭐'}</div><div class="task-main"><div class="task-name">${taskDisplayName(t)}</div><div class="task-note">${t.note||''}</div></div><span class="cat ${t.cat==='لغة'?'language':t.cat==='عمل'?'work':t.cat==='عائلة'?'family':''}">${t.cat||'عادة'}</span><div class="task-time">${t.time||''}</div></div>`).join('');
+      document.querySelectorAll('.task[data-id]').forEach(el=>el.addEventListener('click',()=>toggleTask(el.dataset.id)));
+      document.querySelectorAll('.mood-btn').forEach(b=>b.classList.toggle('active', b.dataset.mood===rec.mood));
+      renderAdhkar(); renderWeek(); renderJourney();
+    }
+    function renderAdhkar(){ const rec=todayRecord(); const total=adhkarList.reduce((sum,item)=>sum+(rec.adhkar[item.id]||0),0); document.getElementById('adhkarList').innerHTML=adhkarList.map(item=>{const count=rec.adhkar[item.id]||0; return `<div class="dhikr-card"><div class="dhikr-top"><span class="dhikr-text">${item.text}</span><span class="dhikr-count">${count}</span></div><div class="dhikr-benefit">${item.benefit}</div><div class="dhikr-actions"><button class="dhikr-btn minus" data-dhikr="${item.id}" data-delta="-1">−</button><button class="dhikr-btn" data-dhikr="${item.id}" data-delta="1">+ ذكر</button></div></div>`}).join('')+`<div class="dhikr-total"><span>المجموع اليوم: <b>${total}</b></span><button class="dhikr-reset" id="resetDhikr">تصفير العداد</button></div>`; document.querySelectorAll('[data-dhikr]').forEach(btn=>btn.addEventListener('click',()=>changeDhikr(btn.dataset.dhikr,Number(btn.dataset.delta)))); document.getElementById('resetDhikr').addEventListener('click',resetAdhkar); }
+    function renderWeek(){ const names=['أحد','اث','ثلا','أرب','خمي','جمع','سبت']; const now=new Date(); const day=now.getDay(); document.getElementById('weekGrid').innerHTML=names.map((name,i)=>{const d=new Date(now);d.setDate(now.getDate()-day+i);const key=dateKey(d), rec=state.days[key], done=rec && rec.done && rec.done.length>=Math.max(3,Math.ceil(tasks().length*.45)); return `<div class="day"><div>${name}</div><div class="day-dot ${done?'active':''} ${key===dateKey()?'today':''}">${done?'✓':d.getDate()}</div></div>`}).join(''); }
+    function renderJourney(){ const counts=state.languageSessions||{}; document.getElementById('languageGrid').innerHTML=languageNames.map((lang,i)=>{const n=counts[lang]||0, pct=Math.min(100,n*12); return `<div class="lang-card"><h4>${['🇪🇹','🇮🇷','🇪🇸','🇯🇵'][i]} ${lang}</h4><div class="lang-bar"><span style="width:${pct}%"></span></div><div class="lang-meta"><span>${n} جلسة</span><span>${pct}%</span></div></div>`}).join(''); const p=progress(), s=streak(); const badges=[['🌱','أول خطوة',p.done>=1,'أنجزت أول عادة'],['🔥','ثلاثة أيام',s>=3,'سلسلة 3 أيام'],['🏆','يوم كامل',p.pct===100,'كل المهام مكتملة'],['📖','رفيق القرآن',state.days[dateKey()]?.done?.includes('quran'),'قراءة القرآن'],['🚶','طاقة وصحة',state.days[dateKey()]?.done?.includes('walk'),'مشي اليوم'],['🗣️','متعدد اللغات',Object.values(counts).reduce((a,b)=>a+b,0)>=10,'10 جلسات لغة']]; document.getElementById('achievements').innerHTML=badges.map(b=>`<div class="badge ${b[2]?'':'locked'}"><div class="badge-icon">${b[0]}</div><b>${b[1]}</b><small>${b[3]}</small></div>`).join(''); document.getElementById('levelMessage').textContent=state.points>=300?'أنت أصبحت بطل الاستمرارية!':state.points>=100?'ممتاز، مستواك يتقدم بثبات.':'أنت في بداية رحلة جميلة.'; document.getElementById('levelDetail').textContent='لديك '+state.points+' نقطة. كل إنجاز يضيف نقطة جديدة.'; }
+    function showToast(msg){ const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); clearTimeout(window.toastTimer); window.toastTimer=setTimeout(()=>t.classList.remove('show'),2600); }
+    document.getElementById('resetBtn').addEventListener('click',()=>{if(confirm('هل تريد إعادة مهام اليوم فقط؟')){todayRecord().done=[]; todayRecord().mood=null; save(); render(); showToast('تمت إعادة يومك. بداية جديدة!');}});
+    document.getElementById('addTaskBtn').addEventListener('click',()=>{const name=prompt('اكتب اسم العادة الجديدة:'); if(!name || !name.trim()) return; const id='custom-'+Date.now(); state.customTasks.push({id,time:'مرن',name:name.trim(),note:'عادة أضفتها بنفسك',emoji:'⭐',cat:'عادة'}); save(); render(); showToast('أضيفت عادتك الجديدة.');});
+    document.getElementById('focusBtn').addEventListener('click',()=>{let sec=25*60; const btn=document.getElementById('focusBtn'); btn.disabled=true; const timer=setInterval(()=>{sec--; const m=String(Math.floor(sec/60)).padStart(2,'0'), s=String(sec%60).padStart(2,'0'); btn.textContent=`جلسة تركيز ${m}:${s}`; if(sec<=0){clearInterval(timer);btn.disabled=false;btn.textContent='ابدأ جلسة تركيز 25 د';showToast('انتهت جلسة التركيز، أحسنت!');}},1000); showToast('أبعد الهاتف وابدأ بهدوء.');});
+    document.querySelectorAll('.mood-btn').forEach(b=>b.addEventListener('click',()=>setMood(b.dataset.mood)));
+    document.querySelectorAll('.tab').forEach(tab=>tab.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));tab.classList.add('active');document.getElementById(tab.dataset.tab+'Panel').classList.add('active');}));
+    setInterval(()=>{ if(document.visibilityState==='visible') render(); }, 60000);
+    render();
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  </script>
+</body>
+</html>
