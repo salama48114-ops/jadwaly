@@ -301,8 +301,7 @@
     ensureWorshipContent();
     ensureBudgetChart();
     ensureFactCard();
-    init3DCompanion();
-    setupPetTouchRegions();
+    try{init3DCompanion();setupPetTouchRegions();}catch(error){console.warn('3D companion fallback',error);const stage=document.getElementById('petStage');if(stage)stage.innerHTML='<div class="pet-fallback" role="img" aria-label="رفيقك الصغير">👶✨</div><div class="pet3d-hint">الرسوم ثلاثية الأبعاد غير مدعومة هنا، لكن بقية التطبيق يعمل.</div>';}
     document.getElementById('appointmentDate').value=dateKey();
     document.getElementById('refreshWeather').addEventListener('click',refreshWeather);
     document.getElementById('addAppointmentQuick').addEventListener('click',()=>{openPanel('todayPanel');document.getElementById('appointmentTitle').focus();});

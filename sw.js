@@ -1,4 +1,4 @@
-const CACHE_NAME = 'jadwaly-offline-v16';
+const CACHE_NAME = 'jadwaly-offline-v17';
 const APP_FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './pet-child.png'];
 
 self.addEventListener('install', event => {
