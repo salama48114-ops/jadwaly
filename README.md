@@ -24,3 +24,5 @@
 - JS syntax checks passed. Browser navigation was blocked by the test environment; Safari performance and audio are not verified.
 
 V22: companion name, skin, hair and eye customization saved locally.
+
+V24: MP3 synthetic effects, direct playback on user gesture; cartoon head turn and tears. Upload audio folder too.
