@@ -141,6 +141,7 @@
   </div>
   <div class="toast" id="toast"></div>
 
+  <script src="./audio.js?v=26"></script>
   <script>
     const STORAGE_KEY = 'khatwati-v1';
     const languageNames = ['الأمهرية','الفارسية','الإسبانية','اليابانية'];
@@ -273,13 +274,13 @@ function renderMoneyChart(){let box=chartBox('budgetPanel','moneyTrend','مقا�
 
 
 let gentleAudio=null; const petPlayer=new Audio();petPlayer.preload='none';let petAudioEpoch=0;
-function playGentleSound(kind){const map={touch:'cheer',cheek:'tickle',wake:'cheer'};kind=map[kind]||kind;const valid=['feed','water','pat','brush','wash','sleep','tickle','cheer','slap','hug'];if(!valid.includes(kind))kind='cheer';const epoch=++petAudioEpoch;petPlayer.pause();petPlayer.src='./audio/'+kind+'.mp3';petPlayer.volume=.85;petPlayer.play().catch(e=>{if(epoch===petAudioEpoch)showToast('تعذر تشغيل الصوت: '+e.name+' — تحقق من الصوت والملفات');});}
+function playGentleSound(kind){const map={touch:'cheer',cheek:'tickle',wake:'cheer'};kind=map[kind]||kind;const valid=['feed','water','pat','brush','wash','sleep','tickle','cheer','slap','hug'];if(!valid.includes(kind))kind='cheer';const epoch=++petAudioEpoch;petPlayer.pause();petPlayer.src=window.JadwalyAudio[kind];petPlayer.volume=.85;petPlayer.play().catch(e=>{if(epoch===petAudioEpoch)showToast('تعذر تشغيل الصوت: '+e.name+' — تحقق من الصوت والملفات');});}
 function stopPetAudio(){petAudioEpoch++;petPlayer.pause();}
 const slimeColors={berry:['#ffe4ef','#f3a4cb','#c75b98'],mint:['#e6fff0','#83dec2','#39a48e'],sky:['#f0ffff','#8cd8f9','#5488d5'],galaxy:['#dcd2ff','#9383db','#54448b'],honey:['#fff7cf','#ffce64','#d79029'],cloud:['#fff7fa','#e6d7ef','#bba8d4'],bubble:['#fff1e5','#e9b4da','#a975cb']};
 const slimeDhikr=['سبحان الله','الحمد لله','الله أكبر','لا إله إلا الله','أستغفر الله','لا حول ولا قوة إلا بالله','سبحان الله وبحمده'];
 function slimeState(){const v=state.slime||(state.slime={type:'berry',sound:true,count:0});if(v.day!==petDay()){v.day=petDay();v.count=0;}return v;}
 let slimeView=null,slimeLoading=null,slimeEpoch=0;
-function renderSlime(){const v=slimeState();document.getElementById('slimeType').value=v.type||'berry';document.getElementById('slimeSound').checked=v.sound!==false;document.getElementById('slimeCount').textContent=v.count||0;if(currentPanel!=='slimePanel'||document.hidden)return;const epoch=slimeEpoch;if(!slimeLoading)slimeLoading=import('./slime.js?v=24').then(m=>m.createSlime(document.getElementById('slimeCanvas'),()=>slimeState(),()=>{const v=slimeState(),w=document.getElementById('slimeWords');w.textContent=slimeDhikr[v.count%slimeDhikr.length];w.classList.remove('rise');void w.offsetWidth;w.classList.add('rise');v.count++;document.getElementById('slimeCount').textContent=v.count;save();}));slimeLoading.then(view=>{slimeView=view;if(epoch===slimeEpoch&&currentPanel==='slimePanel'&&!document.hidden)view.start();}).catch(e=>{slimeLoading=null;document.getElementById('slimeWords').textContent='تعذر تشغيل السلايم، أعد فتح القسم';console.warn(e);});}
+function renderSlime(){const v=slimeState();document.getElementById('slimeType').value=v.type||'berry';document.getElementById('slimeSound').checked=v.sound!==false;document.getElementById('slimeCount').textContent=v.count||0;if(currentPanel!=='slimePanel'||document.hidden)return;const epoch=slimeEpoch;if(!slimeLoading)slimeLoading=import('./slime.js?v=26').then(m=>m.createSlime(document.getElementById('slimeCanvas'),()=>slimeState(),()=>{const v=slimeState(),w=document.getElementById('slimeWords');w.textContent=slimeDhikr[v.count%slimeDhikr.length];w.classList.remove('rise');void w.offsetWidth;w.classList.add('rise');v.count++;document.getElementById('slimeCount').textContent=v.count;save();}));slimeLoading.then(view=>{slimeView=view;if(epoch===slimeEpoch&&currentPanel==='slimePanel'&&!document.hidden)view.start();}).catch(e=>{slimeLoading=null;document.getElementById('slimeWords').textContent='تعذر تشغيل السلايم، أعد فتح القسم';console.warn(e);});}
 document.getElementById('slimeAudioTest').onclick=()=>{slimeState().sound=true;document.getElementById('slimeSound').checked=true;save();if(slimeView)slimeView.testSound();else showToast('انتظر ظهور السلايم ثم اختبر الصوت');};
 function stopSlime(){slimeEpoch++;if(slimeView)slimeView.stop();stopPetAudio();}
 document.getElementById('slimeType').onchange=e=>{slimeState().type=e.target.value;save();if(slimeView)slimeView.refresh();};document.getElementById('slimeSound').onchange=e=>{slimeState().sound=e.target.checked;save();if(slimeView)slimeView.refresh();};
@@ -296,7 +297,7 @@ document.getElementById('slimeType').onchange=e=>{slimeState().type=e.target.val
     document.getElementById('petBuy').onclick=()=>{const c=petState();if(c.gold){showToast('الملابس متاحة بالفعل');return;}if(c.coins<100){showToast('تحتاج 100 نقطة');return;}c.coins-=100;c.gold=true;const opt=new Option('ذهبي','gold');document.getElementById('petColor').add(opt);c.color='gold';save();renderCompanion();};
     document.getElementById('petPhoto').onclick=()=>{const a=document.createElement('a');a.href=document.getElementById('petCanvas').toDataURL();a.download='rafiqati.png';a.click();};
     let petTarget=0;function petGame(){petTarget=Math.floor(Math.random()*3);document.getElementById('petGamePrompt').textContent='اختر '+['الوردي','الأزرق','الأخضر'][petTarget];}['🌸 وردي','💧 أزرق','🍃 أخضر'].forEach((v,i)=>{const b=document.createElement('button');b.className='small-btn';b.textContent=v;b.onclick=()=>{const c=petState();if(i===petTarget){if(!c.gameDone){c.coins+=10;c.gameDone=true;save();renderCompanion();}showToast('أحسنت!');petGame();}else showToast('جرّب مرة أخرى');};document.getElementById('petGameButtons').appendChild(b);});petGame();
-    async function startCompanion(greet=true){const fallback=document.getElementById('petFallback');try{if(!companionView){if(!companionLoading)companionLoading=import('./companion.js?v=24').then(m=>m.createCompanion(document.getElementById('petCanvas'),document.getElementById('petSpark'),careCompanion));companionView=await companionLoading;renderCompanion();fallback.hidden=true;document.getElementById('petRotate').onclick=()=>companionView.rotate();}if(currentPanel==='companionPanel'&&!document.hidden){companionView.start();if(greet&&!companionView.sleeping)companionView.react('greet');}}catch(e){fallback.hidden=false;fallback.textContent='تعذر تشغيل الشخصية. جرّب تحديث الصفحة.';console.warn(e);companionLoading=null;}}
+    async function startCompanion(greet=true){const fallback=document.getElementById('petFallback');try{if(!companionView){if(!companionLoading)companionLoading=import('./companion.js?v=26').then(m=>m.createCompanion(document.getElementById('petCanvas'),document.getElementById('petSpark'),careCompanion));companionView=await companionLoading;renderCompanion();fallback.hidden=true;document.getElementById('petRotate').onclick=()=>companionView.rotate();}if(currentPanel==='companionPanel'&&!document.hidden){companionView.start();if(greet&&!companionView.sleeping)companionView.react('greet');}}catch(e){fallback.hidden=false;fallback.textContent='تعذر تشغيل الشخصية. جرّب تحديث الصفحة.';console.warn(e);companionLoading=null;}}
     document.getElementById('addTaskBtn').addEventListener('click',addCustomTask);
     document.getElementById('manageAddTask').addEventListener('click',addCustomTask);
     document.getElementById('prevWeekBtn').addEventListener('click',()=>{historyOffset--;renderHistory();});
@@ -346,7 +347,7 @@ document.getElementById('slimeType').onchange=e=>{slimeState().type=e.target.val
     setInterval(checkReminders,30000);
     render();
     if(!state.weather || state.weather.date!==dateKey()) refreshWeather();
-    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
+    if ('serviceWorker' in navigator) window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?v=26').catch(() => {}));
   </script>
 </body>
 </html>
