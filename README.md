@@ -15,3 +15,12 @@
 
 ## الاختبار والحدود
 تم فحص صياغة JavaScript، واختبار التنقل والأزرار وسحب الخد والتربيت وتوقف حلقة الرسم في Chromium بمحاكاة شاشة هاتف، باستخدام نسخة اختبار محلية مع تخزين مؤقت. بيئة الاختبار حجبت WebGL والوصول المباشر إلى عنوان الخادم المحلي؛ اختُبر مسار الرسم الاحتياطي Canvas بنجاح. لم يُختبر WebGL الفعلي أو Safari على iPhone أو النشر على GitHub Pages. خدمات الطقس ومواقيت الصلاة الخارجية تحتاج الاتصال بالإنترنت. النموذج هندسي مبسط وليس شخصية احترافية ذات هيكل عظمي أو محاكاة فيزيائية كاملة.
+
+## v21
+- Slime loads on demand in slime.js; 48-point elastic contour, up to four touches, approximately 30 FPS, adaptive resolution, idle stop.
+- Dhikr is rendered above the canvas; eight palettes and volume control.
+- Slime audio uses filtered synthetic noise only (no bass oscillator); real ASMR recordings and natural human voices are not included.
+- Existing khatwati-v1 storage key retained. Back up data before replacing files. Upload all files including slime.js and companion.js at the repository root.
+- JS syntax checks passed. Browser navigation was blocked by the test environment; Safari performance and audio are not verified.
+
+V22: companion name, skin, hair and eye customization saved locally.
