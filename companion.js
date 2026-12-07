@@ -16,7 +16,7 @@ path('M122 307 Q137 313 151 307 L153 326 Q140 338 112 329 Q107 320 122 307 M169 
 // sweater and sleeves
 path('M119 201 Q160 185 201 201 Q224 224 214 279 Q160 299 106 279 Q96 224 119 201 Z',color);
 path('M121 204 Q91 201 82 247 Q81 264 101 268 L120 238 M199 204 Q229 201 238 247 Q239 264 219 268 L200 238',color);
-if(action==='greet'){path('M210 215 Q235 233 248 207 L257 181',null,'#68444c',25);path('M210 215 Q235 233 248 207 L257 181',null,color,21);c.save();c.translate(257,181);c.rotate(Math.sin(t*8)*.35);oval(0,-12,10,15,skin[1],'#68444c');for(let i=0;i<4;i++)oval(-7+i*5,-24,3,8,skin[1]);c.restore();}else{oval(98,264,11,9,skin[1],'#68444c');oval(222,264,11,9,skin[1],'#68444c');}
+if(action==='greet'){path('M210 215 Q235 239 247 211 Q251 190 244 160',null,'#68444c',25);path('M210 215 Q235 239 247 211 Q251 190 244 160',null,color,21);c.save();c.translate(244,160);c.rotate(Math.sin(t*8)*.48);oval(0,-12,9,13,skin[1],'#68444c');for(let i=0;i<4;i++)oval(-7+i*5,-24,3,8,skin[1]);c.restore();}else{oval(98,264,11,9,skin[1],'#68444c');oval(222,264,11,9,skin[1],'#68444c');}
 path('M111 273 Q160 286 209 273 L208 283 Q160 297 112 283 Z','#ffffff40',null);path('M147 245 Q137 231 149 228 Q157 228 160 235 Q168 224 176 231 Q187 243 160 257 Z','#fff5f7',null);
 // Head independently turns, then settles into a short crying expression.
 const elapsed=3.4-(end-t),hit=action==='slap';const turn=hit?Math.sin(Math.min(1,Math.max(0,elapsed/.45))*Math.PI)*.46:0;
